@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
+<title id="t">Hermes Bot Hub: An MCP bridge from ChatGPT to my bots</title>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#e2f3fc}
+.room{animation:room 8s steps(1) infinite}
+.hand{transform-origin:320px 78px;animation:turn 6s linear infinite}
+.belt{animation:belt 1.2s linear infinite}
+.bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1s cubic-bezier(.16,1,.3,1) backwards}
+.lift{animation:lift 2.8s cubic-bezier(.45,0,.2,1) infinite alternate}
+.eyes{animation:eyes 4s steps(1) infinite}
+@keyframes lift{from{transform:translateY(26px)}to{transform:translateY(-44px)}}
+@keyframes eyes{0%,100%{opacity:1}92%{opacity:0}}
+@keyframes room{0%{opacity:.15}12%{opacity:1}88%{opacity:.15}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes belt{to{stroke-dashoffset:-32}}
+@keyframes grow{from{transform:scaleY(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="640" height="360" fill="#10273a"/>
+<path d="M172 129H300L420 198H470" fill="none" stroke="#2a4b63" stroke-width="4"/><path d="M172 129H300L420 128H470" fill="none" stroke="#2a4b63" stroke-width="4"/><path d="M172 129H300L420 58H470" fill="none" stroke="#2a4b63" stroke-width="4"/><rect x="80" y="96" width="92" height="66" fill="none" stroke="#e2f3fc" stroke-width="4"/><path d="M100 162V186L126 162" fill="none" stroke="#e2f3fc" stroke-width="4"/><path d="M104 120H148M104 138H134" stroke="#6aacd0" stroke-width="5"/><rect x="-6" y="-6" width="12" height="12" fill="#ffb84d"><animateMotion dur="3s" begin="-0s" repeatCount="indefinite" path="M172 129H300L420 58H470"/></rect><path d="M504 34V22" stroke="#6aacd0" stroke-width="4"/><rect x="470" y="34" width="68" height="48" fill="#6aacd0"/><g fill="#0b1925" class="eyes" style="animation-delay:-0.0s"><rect x="484" y="50" width="12" height="14"/><rect x="512" y="50" width="12" height="14"/></g><rect x="-6" y="-6" width="12" height="12" fill="#ffb84d"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite" path="M172 129H300L420 128H470"/></rect><path d="M504 104V92" stroke="#6aacd0" stroke-width="4"/><rect x="470" y="104" width="68" height="48" fill="#6aacd0"/><g fill="#0b1925" class="eyes" style="animation-delay:-1.3s"><rect x="484" y="120" width="12" height="14"/><rect x="512" y="120" width="12" height="14"/></g><rect x="-6" y="-6" width="12" height="12" fill="#ffb84d"><animateMotion dur="3s" begin="-2s" repeatCount="indefinite" path="M172 129H300L420 198H470"/></rect><path d="M504 174V162" stroke="#6aacd0" stroke-width="4"/><rect x="470" y="174" width="68" height="48" fill="#6aacd0"/><g fill="#0b1925" class="eyes" style="animation-delay:-2.6s"><rect x="484" y="190" width="12" height="14"/><rect x="512" y="190" width="12" height="14"/></g>
+<rect y="256" width="640" height="104" fill="#0b1925"/>
+<text x="28" y="300" font-size="32" font-weight="700">Hermes Bot Hub</text>
+<text x="28" y="334" font-size="21" style="fill:#a9c8d9">An MCP bridge from ChatGPT to my bots</text>
+</svg>

@@ -66,7 +66,61 @@ def tokens() -> str:
     return "".join(out)
 
 
+def gym() -> str:
+    """A loaded barbell goes up and down."""
+    plates = "".join(
+        f'<rect x="{x}" y="{136 - h / 2}" width="20" height="{h}" fill="{c}"/>'
+        for x, h, c in ((158, 70, BLUE), (182, 104, AMBER), (206, 132, CORAL), (414, 132, CORAL), (438, 104, AMBER), (462, 70, BLUE))
+    )
+    return (f'<path d="M150 232H490" stroke="{DIM}" stroke-width="6"/>'
+            f'<g class="lift"><rect x="130" y="131" width="380" height="10" fill="{PALE}"/>{plates}</g>')
+
+
+def factory() -> str:
+    """Issues ride the belt through the factory and leave as checked work."""
+    out = [f'<rect x="60" y="188" width="520" height="12" fill="{DIM}"/>',
+           f'<path d="M60 194H580" stroke="{BLUE}" stroke-width="4" stroke-dasharray="16 16" class="belt"/>']
+    for i in range(4):
+        delay = f'begin="-{i * 1.5}s"'
+        out.append(f'<g><g><rect x="-14" y="-28" width="28" height="28" fill="{CORAL}"/>'
+                   f'<animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="6s" {delay} repeatCount="indefinite"/></g>'
+                   f'<g opacity="0"><rect x="-14" y="-28" width="28" height="28" fill="{AMBER}"/><path d="M-8-14L-2-8L8-20" stroke="#0b1925" stroke-width="4" fill="none"/>'
+                   f'<animate attributeName="opacity" values="0;1" keyTimes="0;.5" calcMode="discrete" dur="6s" {delay} repeatCount="indefinite"/></g>'
+                   f'<animateMotion dur="6s" {delay} repeatCount="indefinite" path="M74 188H566"/></g>')
+    out.append(f'<path d="M236 214V96L284 66V96L332 66V96L380 66V96H404V214Z" fill="#1b3a52"/><rect x="376" y="38" width="22" height="60" fill="{BLUE}"/>')
+    for i in range(3):
+        out.append(f'<rect x="{258 + i * 46}" y="122" width="28" height="28" fill="{AMBER}" class="room" style="animation-delay:-{i * 2.3}s"/>')
+    return "".join(out)
+
+
+def moon() -> str:
+    """Qamra sounds like the Arabic word for moon, so three sources orbit one."""
+    out = [f'<circle cx="320" cy="130" r="52" fill="{PALE}"/><circle cx="342" cy="116" r="44" fill="#10273a"/>']
+    for i, (rx, ry, dur) in enumerate(((104, 40, 5), (164, 66, 8), (224, 92, 12))):
+        path = f"M{320 - rx} 130A{rx} {ry} 0 1 1 {320 + rx} 130A{rx} {ry} 0 1 1 {320 - rx} 130Z"
+        out.append(f'<path d="{path}" fill="none" stroke="{DIM}" stroke-width="2"/>'
+                   f'<rect x="-9" y="-9" width="18" height="18" fill="{(CORAL, AMBER, BLUE)[i]}"><animateMotion dur="{dur}s" begin="-{i * 2}s" repeatCount="indefinite" path="{path}"/></rect>')
+    return "".join(out)
+
+
+def bots() -> str:
+    """Three bots blink while messages cross the bridge to them."""
+    out = [f'<rect x="80" y="96" width="92" height="66" fill="none" stroke="{PALE}" stroke-width="4"/><path d="M100 162V186L126 162" fill="none" stroke="{PALE}" stroke-width="4"/>',
+           f'<path d="M104 120H148M104 138H134" stroke="{BLUE}" stroke-width="5"/>']
+    for i in range(3):
+        y = 34 + i * 70
+        out.insert(0, f'<path d="M172 129H300L420 {y + 24}H470" fill="none" stroke="{DIM}" stroke-width="4"/>')
+        out.append(f'<rect x="-6" y="-6" width="12" height="12" fill="{AMBER}"><animateMotion dur="3s" begin="-{i}s" repeatCount="indefinite" path="M172 129H300L420 {y + 24}H470"/></rect>'
+                   f'<path d="M504 {y}V{y - 12}" stroke="{BLUE}" stroke-width="4"/><rect x="470" y="{y}" width="68" height="48" fill="{BLUE}"/>'
+                   f'<g fill="#0b1925" class="eyes" style="animation-delay:-{i * 1.3}s"><rect x="484" y="{y + 16}" width="12" height="14"/><rect x="512" y="{y + 16}" width="12" height="14"/></g>')
+    return "".join(out)
+
+
 CARDS = {
+    "gymtrack": ("GymTrack", "A SaaS for gyms, shipping to production", gym),
+    "software-factory": ("EGA Software Factory", "Agent skills from issue to verified PR", factory),
+    "qamra": ("Qamra", "One dashboard for tasks, agents and bots", moon),
+    "hermes-bot-hub": ("Hermes Bot Hub", "An MCP bridge from ChatGPT to my bots", bots),
     "ega-house": ("EGA House", "Tasks, goals and a timer, with an agent API", house),
     "ega-skills": ("EGA Skills", "Picks the few skills an agent needs", skills),
     "shiploop": ("ShipLoop", "Idea to approved delivery. Early foundation", loop),
@@ -78,6 +132,10 @@ STYLE = f"""text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospa
 .hand{{transform-origin:320px 78px;animation:turn 6s linear infinite}}
 .belt{{animation:belt 1.2s linear infinite}}
 .bar{{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1s cubic-bezier(.16,1,.3,1) backwards}}
+.lift{{animation:lift 2.8s cubic-bezier(.45,0,.2,1) infinite alternate}}
+.eyes{{animation:eyes 4s steps(1) infinite}}
+@keyframes lift{{from{{transform:translateY(26px)}}to{{transform:translateY(-44px)}}}}
+@keyframes eyes{{0%,100%{{opacity:1}}92%{{opacity:0}}}}
 @keyframes room{{0%{{opacity:.15}}12%{{opacity:1}}88%{{opacity:.15}}}}
 @keyframes turn{{to{{transform:rotate(360deg)}}}}
 @keyframes belt{{to{{stroke-dashoffset:-32}}}}

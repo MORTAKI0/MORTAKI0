@@ -36,14 +36,18 @@ jobs:
         run: pip install -r scripts/requirements.txt
 
       - name: Refresh contributions and redraw the art
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python scripts/fetch_contributions.py
+          python scripts/fetch_projects.py
           python scripts/render_city.py
+          python scripts/render_race.py
           python scripts/render_cards.py
 
       - name: Commit refreshed art
         run: |
-          git add data/contributions.json assets
+          git add data assets
           if git diff --cached --quiet; then
             echo "Profile art is already current."
             exit 0

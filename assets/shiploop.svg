@@ -5,6 +5,10 @@
 .hand{transform-origin:320px 78px;animation:turn 6s linear infinite}
 .belt{animation:belt 1.2s linear infinite}
 .bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1s cubic-bezier(.16,1,.3,1) backwards}
+.lift{animation:lift 2.8s cubic-bezier(.45,0,.2,1) infinite alternate}
+.eyes{animation:eyes 4s steps(1) infinite}
+@keyframes lift{from{transform:translateY(26px)}to{transform:translateY(-44px)}}
+@keyframes eyes{0%,100%{opacity:1}92%{opacity:0}}
 @keyframes room{0%{opacity:.15}12%{opacity:1}88%{opacity:.15}}
 @keyframes turn{to{transform:rotate(360deg)}}
 @keyframes belt{to{stroke-dashoffset:-32}}

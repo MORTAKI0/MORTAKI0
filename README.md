@@ -1,13 +1,27 @@
 <div align="center">
 
-<img src="./assets/city.svg" width="100%" alt="An animated night city spelling MORTAKI0. Each tower is one day of contributions over the last year." />
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/city-phone.svg" />
+  <img src="./assets/city.svg" width="100%" alt="An animated night city spelling MORTAKI0. Each tower is one day of contributions over the last year." />
+</picture>
 
 <br>
 
 <a href="https://github.com/egawilldoit/Ega-House-Platform"><img src="./assets/ega-house.svg" width="400" alt="EGA House: tasks, goals and a timer, with an agent API" /></a>
+<a href="https://github.com/gymtracksaas/gymsas"><img src="./assets/gymtrack.svg" width="400" alt="GymTrack: a SaaS for gyms, shipping to production" /></a>
 <a href="https://github.com/egawilldoit/ega-skills"><img src="./assets/ega-skills.svg" width="400" alt="EGA Skills: picks the few skills an agent needs" /></a>
-<a href="https://github.com/egawilldoit/ShipLoop"><img src="./assets/shiploop.svg" width="400" alt="ShipLoop: from idea to approved delivery, at an early foundation stage" /></a>
+<a href="https://github.com/egawilldoit/EGA-Software-Factory"><img src="./assets/software-factory.svg" width="400" alt="EGA Software Factory: agent skills from issue to verified pull request" /></a>
+<a href="https://github.com/egawilldoit/Qamra"><img src="./assets/qamra.svg" width="400" alt="Qamra: one dashboard for tasks, agents and bots" /></a>
+<a href="https://github.com/MORTAKI0/hermes-bot-hub"><img src="./assets/hermes-bot-hub.svg" width="400" alt="Hermes Bot Hub: an MCP bridge from ChatGPT to my bots" /></a>
 <a href="https://github.com/egawilldoit/token-observatory"><img src="./assets/token-observatory.svg" width="400" alt="Token Observatory: token use across machines, counted once" /></a>
+<a href="https://github.com/egawilldoit/ShipLoop"><img src="./assets/shiploop.svg" width="400" alt="ShipLoop: from idea to approved delivery, at an early foundation stage" /></a>
+
+<br>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/race-phone.svg" />
+  <img src="./assets/race.svg" width="100%" alt="The eight projects racing, with distance set by commits this year" />
+</picture>
 
 </div>
 
@@ -67,8 +81,30 @@ Someone inside is timing how long you take to knock. There is a task with your n
 
 </details>
 
+<details>
+<summary><b>Look up at the giant bug</b></summary>
+<br>
+
+It is the size of a stadium and it only appears in production.
+
+<details>
+<summary>Restart the city and hope</summary>
+<br>
+
+It comes back every sixteen seconds. **You lose.** Scroll up and check.
+
+</details>
+<details>
+<summary>Send it to the factory</summary>
+<br>
+
+Planned, fixed, verified, shipped. **You win.** The factory is real: [EGA Software Factory](https://github.com/egawilldoit/EGA-Software-Factory).
+
+</details>
+</details>
+
 ### What the city is built with
 
-TypeScript, Python and Java. Next.js, React, FastAPI and Spring. Supabase and PostgreSQL. Linux and GitHub Actions.
+TypeScript, Python and Java. Next.js, NestJS, React, FastAPI and Spring. Supabase and PostgreSQL. Cloudflare Workers, Linux and GitHub Actions.
 
-<sub>GitHub gave me a random avatar and it came out as an M, so I built the rest of the name to match. The city is drawn by [one Python script](./scripts/render_city.py) and grows every day.</sub>
+<sub>GitHub gave me a random avatar and it came out as an M, so I built the rest of the name to match. The city is drawn by [a Python script](./scripts/render_city.py) and grows every day.</sub>
