@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import requests
@@ -16,21 +16,19 @@ BASE_URL = f"https://github.com/users/{USERNAME}/contributions"
 COUNT_RE = re.compile(r"([0-9][0-9,]*)\s+contribution", re.I)
 
 
-def parse_count(cell, soup: BeautifulSoup) -> int | None:
+def parse_count(cell, tooltips: dict[str, str]) -> int | None:
     raw = cell.get("data-count")
     if raw and raw.isdigit():
         return int(raw)
 
-    described_by = cell.get("aria-describedby")
-    if described_by:
-        tooltip = soup.find(id=described_by)
-        if tooltip:
-            text = tooltip.get_text(" ", strip=True)
-            if "no contributions" in text.lower():
-                return 0
-            match = COUNT_RE.search(text)
-            if match:
-                return int(match.group(1).replace(",", ""))
+    # The tooltip points at the cell through its "for" attribute.
+    tooltip = tooltips.get(cell.get("id"))
+    if tooltip:
+        if "no contributions" in tooltip.lower():
+            return 0
+        match = COUNT_RE.search(tooltip)
+        if match:
+            return int(match.group(1).replace(",", ""))
 
     label = cell.get("aria-label") or ""
     if "no contributions" in label.lower():
@@ -55,7 +53,9 @@ def streaks(days: list[dict]) -> tuple[int, int]:
             current_run = 0
 
     current = 0
-    for item in reversed(days):
+    # Today is not over yet, so an empty today does not break the streak.
+    settled = days[:-1] if days[-1]["count"] == 0 else days
+    for item in reversed(settled):
         if item["count"] > 0:
             current += 1
         else:
@@ -64,11 +64,8 @@ def streaks(days: list[dict]) -> tuple[int, int]:
 
 
 def main() -> None:
-    today = datetime.now(timezone.utc).date()
-    start = today - timedelta(days=370)
     response = requests.get(
         BASE_URL,
-        params={"from": start.isoformat(), "to": today.isoformat()},
         headers={
             "User-Agent": "MORTAKI0-profile-art/1.0",
             "Accept": "text/html,application/xhtml+xml",
@@ -77,6 +74,10 @@ def main() -> None:
     )
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
+
+    tooltips = {
+        tip.get("for"): tip.get_text(" ", strip=True) for tip in soup.select("tool-tip[for]")
+    }
 
     parsed: dict[str, dict] = {}
     unresolved_nonzero: list[str] = []
@@ -92,7 +93,7 @@ def main() -> None:
         except (TypeError, ValueError):
             continue
 
-        count = parse_count(cell, soup)
+        count = parse_count(cell, tooltips)
         if count is None:
             if level == 0:
                 count = 0
@@ -102,6 +103,7 @@ def main() -> None:
 
         parsed[day] = {"date": day, "count": count, "level": level}
 
+    # No from/to parameters: with them GitHub returns only part of the year.
     if len(parsed) < 300:
         raise RuntimeError(
             f"Contribution markup changed or fetch was incomplete: only {len(parsed)} days parsed."

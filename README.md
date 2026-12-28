@@ -1,44 +1,74 @@
 <div align="center">
 
-<h3><code>mortaki@github ~ $ ./contributions.sh</code></h3>
+<img src="./assets/city.svg" width="100%" alt="An animated night city spelling MORTAKI0. Each tower is one day of contributions over the last year." />
 
-<img src="./assets/contrib-heatmap.svg" width="860" alt="MORTAKI0 contribution heatmap" />
+<br>
 
-<br><br>
-
-<h3><code>mortaki@github ~ $ whoami</code></h3>
-
-<table>
-<tr>
-<td valign="top" width="370"><img src="./assets/mortaki-ascii.svg" width="370" alt="Animated ASCII portrait of Abdelilah MORTAKI" /></td>
-<td valign="top" width="490"><img src="./assets/info-card.svg" width="490" alt="Terminal profile card for Abdelilah MORTAKI" /></td>
-</tr>
-</table>
+<a href="https://github.com/egawilldoit/Ega-House-Platform"><img src="./assets/ega-house.svg" width="400" alt="EGA House: tasks, goals and a timer, with an agent API" /></a>
+<a href="https://github.com/egawilldoit/ega-skills"><img src="./assets/ega-skills.svg" width="400" alt="EGA Skills: picks the few skills an agent needs" /></a>
+<a href="https://github.com/egawilldoit/ShipLoop"><img src="./assets/shiploop.svg" width="400" alt="ShipLoop: from idea to approved delivery, at an early foundation stage" /></a>
+<a href="https://github.com/egawilldoit/token-observatory"><img src="./assets/token-observatory.svg" width="400" alt="Token Observatory: token use across machines, counted once" /></a>
 
 </div>
 
-### <code>mortaki@github ~ $ cat focus.txt</code>
+### You are standing at the edge of the city
 
-```text
-AI-assisted developer tooling
-Agentic workflows and multi-agent systems
-Full-stack products, APIs, data and automation
-Building useful tools under EGAWILLDOIT
-```
+It is 2 a.m. Every window is still lit. A drone drops a parcel at your feet.
 
-### <code>mortaki@github ~ $ ls ./shipping</code>
+<details>
+<summary><b>Open the parcel</b></summary>
+<br>
 
-- [`egawilldoit/Ega-House-Platform`](https://github.com/egawilldoit/Ega-House-Platform) — productivity platform and agent-facing workflows.
-- [`egawilldoit/ega-skills`](https://github.com/egawilldoit/ega-skills) — skills, MCP tooling and agent infrastructure.
-- [`egawilldoit/ShipLoop`](https://github.com/egawilldoit/ShipLoop) — delivery orchestration from idea to verified release.
-- [`egawilldoit/token-observatory`](https://github.com/egawilldoit/token-observatory) — tooling around AI/token usage visibility.
+Inside are four hundred agent skills and a note: *"The agent only needs three."*
 
-### <code>mortaki@github ~ $ echo $STACK</code>
+<details>
+<summary>Give the agent all four hundred</summary>
+<br>
 
-`TypeScript` · `Python` · `Java` · `Next.js` · `React` · `FastAPI` · `Spring` · `Supabase` · `PostgreSQL` · `Linux` · `GitHub Actions`
+It reads for an hour, forgets the question, and rewrites your README. **You lose.** Close this and try the other door.
 
-<div align="center">
+</details>
+<details>
+<summary>Find the right three</summary>
+<br>
 
-<sub>Profile art is generated in this repository. No hosted profile-stats service, no JavaScript, no personal access token.</sub>
+The agent finishes before your coffee does. **You win.** The machine that does the picking is [EGA Skills](https://github.com/egawilldoit/ega-skills).
 
-</div>
+</details>
+</details>
+
+<details>
+<summary><b>Climb the tallest tower</b></summary>
+<br>
+
+At the top, three computers are arguing about how many tokens they burned. Two of them are reporting the same ones.
+
+<details>
+<summary>Add up all three numbers</summary>
+<br>
+
+The bill is imaginary and so is your budget. **You lose.** Go back down one floor.
+
+</details>
+<details>
+<summary>Throw out the duplicate</summary>
+<br>
+
+The numbers finally agree. **You win.** That is the whole job of [Token Observatory](https://github.com/egawilldoit/token-observatory).
+
+</details>
+</details>
+
+<details>
+<summary><b>Knock on the house with the clock on its roof</b></summary>
+<br>
+
+Someone inside is timing how long you take to knock. There is a task with your name on it, due today. Come in: [EGA House](https://github.com/egawilldoit/Ega-House-Platform).
+
+</details>
+
+### What the city is built with
+
+TypeScript, Python and Java. Next.js, React, FastAPI and Spring. Supabase and PostgreSQL. Linux and GitHub Actions.
+
+<sub>GitHub gave me a random avatar and it came out as an M, so I built the rest of the name to match. The city is drawn by [one Python script](./scripts/render_city.py) and grows every day.</sub>

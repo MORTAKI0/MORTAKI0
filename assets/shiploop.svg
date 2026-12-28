@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
+<title id="t">ShipLoop: Idea to approved delivery. Early foundation</title>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#e2f3fc}
+.room{animation:room 8s steps(1) infinite}
+.hand{transform-origin:320px 78px;animation:turn 6s linear infinite}
+.belt{animation:belt 1.2s linear infinite}
+.bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes room{0%{opacity:.15}12%{opacity:1}88%{opacity:.15}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes belt{to{stroke-dashoffset:-32}}
+@keyframes grow{from{transform:scaleY(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="640" height="360" fill="#10273a"/>
+<path d="M320 50A150 82 0 1 1 319.9 50Z" fill="none" stroke="#2a4b63" stroke-width="14"/><path d="M320 50A150 82 0 1 1 319.9 50Z" fill="none" stroke="#6aacd0" stroke-width="4" stroke-dasharray="16 16" class="belt"/><rect x="272" y="33" width="96" height="34" fill="#0b1925" stroke="#e2f3fc" stroke-width="2"/><text x="320" y="57" text-anchor="middle" font-size="20">idea</text><rect x="422" y="115" width="96" height="34" fill="#0b1925" stroke="#e2f3fc" stroke-width="2"/><text x="470" y="139" text-anchor="middle" font-size="20">plan</text><rect x="272" y="197" width="96" height="34" fill="#0b1925" stroke="#e2f3fc" stroke-width="2"/><text x="320" y="221" text-anchor="middle" font-size="20">build</text><rect x="122" y="115" width="96" height="34" fill="#0b1925" stroke="#e2f3fc" stroke-width="2"/><text x="170" y="139" text-anchor="middle" font-size="20">verify</text><rect x="-11" y="-11" width="22" height="22" fill="#ff6b4a"><animateMotion dur="6s" repeatCount="indefinite" path="M320 50A150 82 0 1 1 319.9 50Z"/></rect>
+<rect y="256" width="640" height="104" fill="#0b1925"/>
+<text x="28" y="300" font-size="32" font-weight="700">ShipLoop</text>
+<text x="28" y="334" font-size="21" style="fill:#a9c8d9">Idea to approved delivery. Early foundation</text>
+</svg>

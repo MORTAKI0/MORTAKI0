@@ -23,10 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -35,24 +35,15 @@ jobs:
       - name: Install generator dependencies
         run: pip install -r scripts/requirements.txt
 
-      - name: Refresh contribution data and heatmap
+      - name: Refresh contributions and redraw the art
         run: |
           python scripts/fetch_contributions.py
-          python scripts/render_heatmap_svg.py
-
-      - name: Refresh profile card
-        if: github.event_name != 'schedule'
-        run: python scripts/make_info_card.py
-
-      - name: Refresh portrait from GitHub avatar
-        if: github.event_name != 'schedule'
-        run: |
-          python scripts/prep_photo.py --url "https://github.com/MORTAKI0.png?size=512"
-          python scripts/make_ascii_svg.py
+          python scripts/render_city.py
+          python scripts/render_cards.py
 
       - name: Commit refreshed art
         run: |
-          git add data/contributions.json assets/contrib-heatmap.svg assets/info-card.svg assets/mortaki-ascii.svg
+          git add data/contributions.json assets
           if git diff --cached --quiet; then
             echo "Profile art is already current."
             exit 0
